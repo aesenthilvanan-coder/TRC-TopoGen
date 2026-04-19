@@ -1,0 +1,47 @@
+evaluation:
+  generative:
+    sample_size: 10000
+    metrics:
+      - validity
+      - uniqueness
+      - novelty
+      - internal_diversity
+      - scaffold_diversity
+      - fréchet_chemnet_distance
+      - kl_divergence_descriptors
+    reference_set: data/processed/compounds/test_smiles.pkl
+  predictive:
+    metrics:
+      classification:
+        - auroc
+        - auprc
+        - f1
+        - accuracy
+        - calibration_error
+      regression:
+        - rmse
+        - mae
+        - r2
+        - pearson_r
+        - spearman_r
+  bias:
+    metrics:
+      - hotspot_auroc
+      - neutral_auroc
+      - bias_ratio_correlation
+      - rank_enrichment_hotspot
+      - feature_importance_stability
+  chemistry:
+    metrics:
+      - mean_qed
+      - mean_sa
+      - mean_clogp
+      - mean_mw
+      - mean_tpsa
+      - pains_pass_rate
+      - filter_pass_rate
+  uncertainty:
+    metrics:
+      - coverage_at_90
+      - interval_width
+      - rank_correlation_uncertainty_error

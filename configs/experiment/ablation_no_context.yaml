@@ -1,0 +1,15 @@
+defaults:
+  - /data
+  - /model
+  - /training
+  - /reward
+  - /genomics
+  - /filters
+  - /docking
+  - /evaluation
+
+experiment:
+  name: ablation_no_context
+  targets:
+    - TOP1
+  enable_context: false

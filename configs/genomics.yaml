@@ -1,0 +1,45 @@
+genomics:
+  trc_score:
+    version: v1
+    weights:
+      drip_seq: 0.30
+      gro_seq: 0.25
+      repli_seq_conflict: 0.20
+      fork_stress: 0.15
+      termination_proximity: 0.10
+    normalization: percentile_rank
+    hotspot_threshold: 0.75
+    feature_dim: 32
+    include_features:
+      - drip_seq_mean
+      - drip_seq_max
+      - gro_seq_mean
+      - gro_seq_max
+      - repli_timing_score
+      - repli_conflict_score
+      - atac_mean
+      - pol2_mean
+      - gamma_h2ax_mean
+      - rpa_mean
+      - gc_content
+      - gene_density
+      - tss_distance_min
+      - tes_distance_min
+      - origin_distance_min
+      - orientation_conflict_proxy
+      - r_loop_formation_propensity
+      - mappability
+      - cpg_density
+      - repeat_fraction
+      - domain_boundary_proximity
+      - compartment_score
+      - lad_distance
+      - tad_size
+      - ctcf_density
+      - cohesin_density
+      - fork_direction_bias
+      - replication_origin_score
+      - p53_binding_score
+      - transcription_termination_density
+      - head_on_conflict_count
+      - co_directional_conflict_count

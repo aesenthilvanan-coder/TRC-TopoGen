@@ -1,0 +1,45 @@
+name: trc_topogen
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.12
+  - pip=23.3
+  # Install core scientific stack from conda-forge on macOS for binary compatibility.
+  - pytorch=2.1.2
+  - rdkit=2023.9.3
+  - numpy=1.26.2
+  - pandas=2.1.3
+  - scipy=1.11.4
+  - scikit-learn=1.3.2
+  - matplotlib=3.8.2
+  - seaborn=0.13.0
+  - plotly=5.18.0
+  - pyyaml=6.0.1
+  - networkx=3.2.1
+  - biopython=1.82
+  # AutoDock Vina Python bindings (conda-forge ships working wheels; pip often needs Boost headers).
+  - vina=1.2.5
+  - pip:
+      - selfies==2.1.1
+      - omegaconf==2.3.0
+      - hydra-core==1.3.2
+      - wandb==0.16.1
+      - tensorboard==2.15.1
+      - tqdm==4.66.1
+      - pyBigWig==0.3.22
+      - pyranges==0.0.129
+      - chembl_webresource_client==0.10.8
+      - requests==2.31.0
+      - click==8.1.7
+      - rich==13.7.0
+      - pytest==7.4.3
+      - pytest-cov==4.1.0
+      - pyarrow==14.0.1
+      - black==23.11.0
+      - isort==5.12.0
+      - mypy==1.7.1
+      - einops==0.7.0
+      - botorch==0.9.4
+      - gpytorch==1.11
+      - meeko==0.5.0

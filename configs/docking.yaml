@@ -1,0 +1,48 @@
+docking:
+  engine: vina
+  parallel_jobs: 4
+  # Part 24 §7: TOP1/TOP2A cleavage-site docking must use DNA-containing receptors.
+  allow_protein_only_receptor: false
+  enforce_pdbqt_dna_heuristic: true
+  top1_complex:
+    pdb_id: 1T8I
+    chain: A
+    prepared_receptor: data/external/structures/top1_dna_receptor.pdbqt
+    dna_included: true
+    box:
+      center_x: 0.0
+      center_y: 0.0
+      center_z: 0.0
+      size_x: 22.0
+      size_y: 22.0
+      size_z: 22.0
+    exhaustiveness: 16
+    num_modes: 9
+    energy_range: 4.0
+  top2a_complex:
+    pdb_id: 4FM9
+    chain: A
+    prepared_receptor: data/external/structures/top2a_dna_receptor.pdbqt
+    dna_included: true
+    box:
+      center_x: 0.0
+      center_y: 0.0
+      center_z: 0.0
+      size_x: 25.0
+      size_y: 25.0
+      size_z: 25.0
+    exhaustiveness: 16
+    num_modes: 9
+    energy_range: 4.0
+  conformer_generation:
+    method: etkdg
+    num_conformers: 10
+    max_attempts: 200
+    energy_minimize: true
+    ff: mmff94s
+  rescoring:
+    use_ml_rescore: true
+    ml_rescore_model: src/trc_topogen/docking/rescorer_model.pkl
+    score_combination: weighted_sum
+    vina_weight: 0.6
+    ml_weight: 0.4

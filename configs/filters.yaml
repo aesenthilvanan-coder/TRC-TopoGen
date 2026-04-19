@@ -1,0 +1,32 @@
+filters:
+  hard_filters:
+    min_molecular_weight: 200.0
+    max_molecular_weight: 700.0
+    min_heavy_atoms: 10
+    max_heavy_atoms: 60
+    min_clogp: -3.0
+    max_clogp: 6.0
+    max_tpsa: 140.0
+    max_rotatable_bonds: 12
+    max_hbd: 5
+    max_hba: 10
+    min_rings: 1
+    max_rings: 6
+    must_be_valid_smiles: true
+    must_pass_valence_check: true
+    max_formal_charge: 2
+  soft_filters:
+    max_pains_alerts: 0
+    max_brenk_alerts: 2
+    max_nih_alerts: 1
+    warn_on_reactive_groups: true
+  scaffold_filters:
+    max_scaffold_frequency: 0.15
+    min_scaffold_diversity: 0.5
+    blacklist_scaffolds: []
+  synthesizability:
+    max_sa_score: 5.0
+    prefer_sa_below: 3.5
+  novelty:
+    min_tanimoto_distance_to_training: 0.4
+    fingerprint: morgan_r2_2048

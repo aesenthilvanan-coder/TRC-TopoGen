@@ -1,0 +1,137 @@
+data:
+  compound_sources:
+    chembl:
+      enabled: true
+      targets:
+        - CHEMBL1293269
+        - CHEMBL3553
+        - CHEMBL2185
+      confidence_score_cutoff: 7
+      activity_types:
+        - IC50
+        - Ki
+        - Kd
+        - EC50
+      activity_cutoff_nm: 10000
+      exclude_mixtures: true
+      exclude_inorganic: true
+    bindingdb:
+      enabled: true
+      targets:
+        - Human Topoisomerase I
+        - Human DNA topoisomerase II alpha
+      ki_cutoff_nm: 10000
+      active_nm: 100.0
+      inactive_nm: 1000.0
+      file: data/raw/bindingdb/bindingdb.tsv
+    pubchem:
+      enabled: true
+      bioassay_ids:
+        - 588453
+        - 624504
+        - 743255
+      active_threshold: 50
+    literature_curated:
+      enabled: false
+      file: data/external/curated_topo_compounds.csv
+  processing:
+    remove_salts: true
+    neutralize_charges: true
+    canonicalize_smiles: true
+    standardize_tautomers: true
+    remove_stereochemistry_duplicates: false
+    min_heavy_atoms: 10
+    max_heavy_atoms: 60
+    remove_duplicates: true
+    dedup_by: canonical_smiles
+  splits:
+    strategy: scaffold_split
+    scaffold_level: murcko
+    train_frac: 0.8
+    val_frac: 0.1
+    test_frac: 0.1
+    random_seed: 42
+    ensure_test_has_actives: true
+    temporal:
+      train_before_year: 2018
+      val_end_year: 2020
+  genomics:
+    assembly: hg38
+    bin_size_kb: 5
+    min_mappability: 0.8
+    chromosomes:
+      - chr1
+      - chr2
+      - chr3
+      - chr4
+      - chr5
+      - chr6
+      - chr7
+      - chr8
+      - chr9
+      - chr10
+      - chr11
+      - chr12
+      - chr13
+      - chr14
+      - chr15
+      - chr16
+      - chr17
+      - chr18
+      - chr19
+      - chr20
+      - chr21
+      - chr22
+    chromosome_sizes:
+      chr1: 248956422
+      chr2: 242193529
+      chr3: 198295559
+      chr4: 190214555
+      chr5: 181538259
+      chr6: 170805979
+      chr7: 159345973
+      chr8: 145138636
+      chr9: 138394717
+      chr10: 133797422
+      chr11: 135086622
+      chr12: 133275309
+      chr13: 114364328
+      chr14: 107043718
+      chr15: 101991189
+      chr16: 90338345
+      chr17: 83257441
+      chr18: 80373285
+      chr19: 58617616
+      chr20: 64444167
+      chr21: 46709983
+      chr22: 50818468
+    blacklist_regions: data/external/hg38_blacklist.bed
+    signal_tracks:
+      drip_seq:
+        files: []
+        normalization: rpm
+        log_transform: true
+      gro_seq:
+        files: []
+        normalization: rpm
+        log_transform: true
+      repli_seq:
+        files: []
+        normalization: quantile
+        log_transform: false
+      atac_seq:
+        files: []
+        normalization: rpm
+        log_transform: true
+      pol2_chip:
+        files: []
+        normalization: rpm
+        log_transform: true
+      gamma_h2ax:
+        files: []
+        normalization: rpm
+        log_transform: true
+      rpa_chip:
+        files: []
+        normalization: rpm
+        log_transform: true

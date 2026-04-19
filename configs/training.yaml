@@ -1,0 +1,94 @@
+training:
+  seed: 42
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  device: cuda
+  activity_predictor:
+    epochs: 100
+    batch_size: 256
+    optimizer: adamw
+    lr: 1e-3
+    weight_decay: 1e-4
+    scheduler: cosine_with_warmup
+    warmup_epochs: 5
+    min_lr: 1e-6
+    gradient_clip_norm: 1.0
+    early_stopping_patience: 15
+    early_stopping_metric: val_rmse
+    checkpoint_every: 10
+  trap_predictor:
+    epochs: 100
+    batch_size: 256
+    optimizer: adamw
+    lr: 1e-3
+    weight_decay: 1e-4
+    scheduler: cosine_with_warmup
+    warmup_epochs: 5
+    min_lr: 1e-6
+    gradient_clip_norm: 1.0
+    early_stopping_patience: 15
+    early_stopping_metric: val_compute_auroc
+    checkpoint_every: 10
+  bias_predictor:
+    epochs: 150
+    batch_size: 128
+    optimizer: adamw
+    lr: 5e-4
+    weight_decay: 1e-4
+    scheduler: cosine_with_warmup
+    warmup_epochs: 10
+    min_lr: 1e-7
+    gradient_clip_norm: 1.0
+    early_stopping_patience: 20
+    early_stopping_metric: val_bias_auroc
+    checkpoint_every: 10
+    loss_weights:
+      hotspot_ce: 1.0
+      neutral_ce: 1.0
+      ratio_mse: 0.5
+  generator_pretrain:
+    epochs: 200
+    batch_size: 128
+    optimizer: adam
+    lr: 1e-3
+    scheduler: reduce_on_plateau
+    patience: 10
+    factor: 0.5
+    min_lr: 1e-7
+    kl_annealing: true
+    kl_start: 0.0
+    kl_end: 1.0
+    kl_warmup_epochs: 50
+    gradient_clip_norm: 1.0
+    reconstruction_loss: cross_entropy
+    val_fraction: 0.1
+    min_val_atom_type_accuracy: 0.8
+    require_min_val_atom_type_accuracy: true
+  generator_finetune:
+    epochs: 100
+    batch_size: 64
+    optimizer: adamw
+    lr: 5e-4
+    weight_decay: 1e-5
+    condition_dropout: 0.1
+    gradient_clip_norm: 1.0
+  rl_optimization:
+    num_iterations: 500
+    molecules_per_iter: 256
+    algorithm: reinforce_with_baseline
+    baseline_ema: 0.9
+    entropy_coeff: 0.01
+    ppo_clip: 0.2
+    ppo_epochs: 4
+    lr: 1e-5
+    diversity_penalty_coeff: 0.1
+    max_same_scaffold_fraction: 0.3
+    # Part 17 / Part 22: genomic context for conditioning (also used by generate_candidates).
+    # hotspot_mean | global_mean | neutral_mean | cancer_subtype | custom
+    context_mode: hotspot_mean
+    custom_context_file: null
+    cancer_context_column: null
+    cancer_context_value: null
+  outputs:
+    root: outputs

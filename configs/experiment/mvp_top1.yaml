@@ -1,0 +1,67 @@
+# MVP experiment overrides (merged after base configs).
+# Use: `export TRC_TOPOGEN_EXPERIMENT=mvp_top1` before running scripts.
+#
+# Notes:
+# - `chromosomes` is restricted to chr22 for tractable real preprocessing on a laptop while still using
+#   real hg38 coordinates and real signal files staged by `scripts/download_genomics.py`.
+# - Activity training is classification to match the MVP AUROC acceptance criterion for TOP1.
+
+experiment:
+  name: mvp_top1
+  target: TOP1
+  enable_top2a: false
+  enable_context: true
+  # Speed up CPU MVP runs while keeping enough signal for the AUROC gate.
+  activity_train_max_compounds: 2000
+  # Cap proxy pair rows for tractable bias training (full pairs remain on disk for production runs).
+  bias_train_max_pairs: 5000
+  bias_val_max_pairs: 800
+
+data:
+  genomics:
+    chromosomes:
+      - chr22
+
+model:
+  activity_predictor:
+    task: classification
+
+training:
+  num_workers: 0
+  persistent_workers: false
+  activity_predictor:
+    early_stopping_metric: val_compute_auroc
+    epochs: 24
+    early_stopping_patience: 5
+    batch_size: 512
+  # Shorter runs for end-to-end MVP completion on CPU; increase for production quality.
+  bias_predictor:
+    epochs: 4
+    early_stopping_patience: 2
+    batch_size: 128
+  generator_pretrain:
+    epochs: 4
+    batch_size: 64
+    require_min_val_atom_type_accuracy: false
+  generator_finetune:
+    epochs: 4
+    batch_size: 64
+  rl_optimization:
+    num_iterations: 4
+    molecules_per_iter: 48
+  trap_predictor:
+    epochs: 6
+    early_stopping_patience: 2
+    batch_size: 256
+  toxicity_predictor:
+    lr: 0.0003
+    weight_decay: 0.0001
+    epochs: 8
+    warmup_epochs: 1
+    min_lr: 1.0e-6
+    scheduler: cosine_with_warmup
+    early_stopping_patience: 3
+    early_stopping_metric: val_loss
+
+docking:
+  parallel_jobs: 1

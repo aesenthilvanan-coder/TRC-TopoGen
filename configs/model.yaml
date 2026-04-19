@@ -1,0 +1,119 @@
+model:
+  molecule_encoder:
+    type: graph_transformer
+    gnn:
+      num_layers: 5
+      hidden_dim: 256
+      output_dim: 256
+      dropout: 0.1
+      aggregation: mean
+      residual: true
+      batch_norm: true
+    graph_transformer:
+      num_layers: 6
+      hidden_dim: 256
+      num_heads: 8
+      output_dim: 256
+      dropout: 0.1
+      edge_dim: 64
+      use_graph_norm: true
+    descriptor_mlp:
+      input_dim: 2048
+      hidden_dims: [1024, 512, 256]
+      output_dim: 256
+      dropout: 0.1
+  atom_features:
+    atomic_num: true
+    degree: true
+    formal_charge: true
+    is_aromatic: true
+    hybridization: true
+    ring_membership: true
+    chirality: true
+    hydrogen_count: true
+    total_dim: 55
+  bond_features:
+    bond_type: true
+    is_conjugated: true
+    is_in_ring: true
+    stereo: true
+    total_dim: 21
+  context_encoder:
+    type: mlp
+    input_dim: 32
+    hidden_dims: [128, 256, 256]
+    output_dim: 256
+    dropout: 0.1
+    use_layer_norm: true
+    transformer:
+      num_layers: 4
+      num_heads: 8
+      hidden_dim: 256
+      dropout: 0.1
+      window_size: 16
+  target_encoder:
+    embedding_dim: 64
+    targets:
+      TOP1: 0
+      TOP2A: 1
+      TOP2B: 2
+    mode_embeddings:
+      poison: 0
+      catalytic: 1
+      cleavage_stabilizer: 2
+  fusion:
+    type: cross_attention
+    dim: 256
+    num_heads: 8
+    dropout: 0.1
+    output_dim: 256
+  activity_predictor:
+    input_dim: 256
+    hidden_dims: [256, 128]
+    output_dim: 1
+    dropout: 0.2
+    task: regression
+  trap_predictor:
+    input_dim: 256
+    hidden_dims: [256, 128]
+    output_dim: 1
+    dropout: 0.2
+    task: classification
+  toxicity_predictor:
+    input_dim: 256
+    hidden_dims: [256, 128]
+    output_dim: 1
+    dropout: 0.2
+    task: classification
+  bias_predictor:
+    mol_dim: 256
+    context_dim: 256
+    target_dim: 64
+    hidden_dims: [512, 256, 128]
+    output_heads:
+      hotspot_trap_prob: 1
+      neutral_trap_prob: 1
+      bias_ratio: 1
+    dropout: 0.2
+    uncertainty_method: mc_dropout
+    mc_samples: 20
+  generator:
+    type: conditional_graph_vae
+    latent_dim: 256
+    condition_dim: 512
+    max_nodes: 60
+    encoder_layers: 6
+    decoder_layers: 6
+    hidden_dim: 256
+    dropout: 0.1
+    prior_type: standard_normal
+    beta_vae: 1.0
+    max_selfies_length: 72
+    edge_supervision_weight: 1.0
+    decode_backend: selfies
+    sequential_graph_train_weight: 0.2
+    sequential_max_edge_steps: 180
+    diffusion_steps: 32
+    diffusion_loss_weight: 0.1
+    transformer_decoder_layers: 4
+    transformer_nhead: 8

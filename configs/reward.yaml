@@ -1,0 +1,40 @@
+reward:
+  weights:
+    topo_binding: 2.0
+    cleavage_trap: 3.0
+    trc_bias: 4.0
+    global_tox: -3.0
+    druglike: 1.5
+    novelty: 1.0
+    diversity: 0.5
+  normalization:
+    method: zscore
+    running_stats_window: 1000
+  thresholds:
+    min_validity: 1.0
+    min_qed: 0.3
+    max_sa: 5.0
+    min_topo_binding: 0.4
+  components:
+    topo_binding:
+      model: activity_predictor
+      scale: sigmoid
+    cleavage_trap:
+      model: trap_predictor
+      scale: identity
+    trc_bias:
+      model: bias_predictor
+      output_head: bias_ratio
+      scale: log
+      epsilon: 0.01
+    global_tox:
+      model: toxicity_predictor
+      scale: identity
+    druglike:
+      qed_weight: 0.4
+      sa_weight: 0.3
+      lipinski_weight: 0.3
+    novelty:
+      reference_set: data/processed/compounds/all_known_topo_fps.pkl
+      metric: tanimoto
+      novelty_threshold: 0.4

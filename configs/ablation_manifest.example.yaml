@@ -1,0 +1,7 @@
+# Example manifest for: python scripts/run_ablation.py --manifest configs/ablation_manifest.example.yaml
+# Each ``script`` is run from the repo root via ``python scripts/<script>`` with TRC_TOPOGEN_EXPERIMENT set.
+experiment: mvp_top1
+steps:
+  - script: train_trap_predictor.py
+  - script: train_activity_predictor.py
+  - script: train_bias_predictor.py

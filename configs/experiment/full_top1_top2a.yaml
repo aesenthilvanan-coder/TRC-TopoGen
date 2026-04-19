@@ -1,0 +1,16 @@
+defaults:
+  - /data
+  - /model
+  - /training
+  - /reward
+  - /genomics
+  - /filters
+  - /docking
+  - /evaluation
+
+experiment:
+  name: full_top1_top2a
+  targets:
+    - TOP1
+    - TOP2A
+  enable_context: true
